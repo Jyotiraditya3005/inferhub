@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.db
+model_storage/
+test_model_storage/
+.pytest_cache/
+.git/
+.github/
+tests/
+README.md

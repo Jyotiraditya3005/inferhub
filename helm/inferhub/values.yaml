@@ -1,0 +1,36 @@
+image:
+  repository: inferhub
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  port: 80
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: true
+  host: inferhub.example.com
+  tlsSecretName: inferhub-tls
+
+config:
+  databaseUrl: "postgresql+psycopg2://inferhub:inferhub@postgres:5432/inferhub"
+  modelStorage: "/data/model_storage"
+
+persistence:
+  size: 10Gi

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inferhub
+description: Helm chart for InferHub, a model deployment & inference platform
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

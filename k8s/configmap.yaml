@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inferhub-config
+data:
+  DATABASE_URL: "postgresql+psycopg2://inferhub:inferhub@postgres:5432/inferhub"
+  INFERHUB_MODEL_STORAGE: "/data/model_storage"
